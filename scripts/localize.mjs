@@ -15,7 +15,9 @@ export function localizedPages(original,{artists,releases,template,base,origin,p
         html=html.replace(/    const translations = [\s\S]*?setLang\(initial\);\n/,'');
         html=html.replace(/    if \(matchMedia\('\(pointer:fine\)'\)\.matches\) \{[\s\S]*?(?=    \/\/ Release preview player:)/,'');
         html=html.replace(/    \/\/ Release preview player:[\s\S]*?(?=  \}\)\(\);\n  <\/script>)/,'');
-        if(lang==='es')html=translateHome(html,lang,dictionary,esc);
+        if(lang==='es')html=translateHome(html,lang,dictionary,esc)
+          .replace('href="/en/privacy/" data-i18n="demo.policy"', 'href="/es/privacidad/" data-i18n="demo.policy"')
+          .replace('href="/en/terms-of-use/" data-i18n="demo.terms"', 'href="/es/terminos-de-uso/" data-i18n="demo.terms"');
         html=html.replace(/<button\b([^>]*data-lang="(en|es)"[^>]*)>[\s\S]*?<\/button>/g,(_,attrs,l)=>`<a class="lang-btn${l===lang?' active':''}" data-lang="${l}" lang="${l}" hreflang="${l}" href="${localized('',l)}"${l===lang?' aria-current="page"':''}>${l.toUpperCase()}</a>`);
       }else{
         html=html.replace(/<script>\(\(\)=>\{[\s\S]*?\/\/ Release preview player:[\s\S]*?<\/script>/,'');

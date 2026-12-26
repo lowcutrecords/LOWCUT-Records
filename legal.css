@@ -4,3 +4,14 @@
 .legal-heading h1{animation:lcReveal .8s .08s cubic-bezier(.22,1,.36,1) both}.legal-heading .legal-intro{animation:lcReveal .8s .18s cubic-bezier(.22,1,.36,1) both}.legal-summary{animation:lcReveal .8s .26s cubic-bezier(.22,1,.36,1) both}.legal-toc a,.footer-legal a{transition:color .2s ease,transform .2s ease}@media(hover:hover) and (pointer:fine){.legal-toc a:hover,.footer-legal a:hover{transform:translateX(3px)}}@media(prefers-reduced-motion:reduce){.legal-heading h1,.legal-heading .legal-intro,.legal-summary{animation:none!important}.legal-toc a,.footer-legal a{transition:none!important;transform:none!important}}
 .legal-page .site-header>.lang-switch{display:flex;flex-shrink:0}
 .footer-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.footer-actions>.footer-legal{width:auto;justify-content:flex-end}.footer-with-legal{align-items:center}.footer-with-founders{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.footer-with-founders>span:nth-child(2){text-align:center}.footer-with-founders>.footer-actions{justify-self:end}@media(max-width:700px){.footer-with-legal,.footer-with-founders{display:flex;flex-direction:column;align-items:center;text-align:center}.footer-actions{align-items:center}.footer-actions>.footer-legal{justify-content:center}}
+
+.legal-toc .mobile-index{display:none}
+.legal-toc summary{cursor:pointer;font:700 13px/1.5 "Courier New",monospace;text-transform:uppercase;letter-spacing:1px;padding:12px 0}
+.legal-toc summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.legal-sidebar{max-height:calc(100dvh - 126px);overflow:auto;scrollbar-width:thin;padding:6px}
+@media(max-width:700px){
+  .legal-sidebar{max-height:none;padding:0;overflow:visible;margin-bottom:14px}
+  .legal-toc{padding:4px 16px}.legal-toc .desktop-index{display:none}.legal-toc .mobile-index{display:block}
+  .legal-toc a{font-size:15px}.legal-side-contact{margin-top:14px}
+  .legal-heading h1{overflow-wrap:anywhere;font-size:clamp(38px,11vw,60px)}.legal-main .breadcrumbs{margin-bottom:24px}
+}
